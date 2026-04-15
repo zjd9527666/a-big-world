@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://1yr8i14cmoyu"]
+
+[ext_resource type="Script" uid="uid://csw0asopcy7yq" path="res://code/coin_pickup.gd" id="1_coin_script"]
+[ext_resource type="PackedScene" uid="uid://bt3ju86nh66bm" path="res://models/Models/collectible_coin.gltf" id="2_coin_model"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.8
+
+[node name="CoinPickup" type="Node3D" unique_id=924638545]
+script = ExtResource("1_coin_script")
+
+[node name="CoinVisual" parent="." unique_id=2072347429 instance=ExtResource("2_coin_model")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1615921046]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1683852016]
+shape = SubResource("SphereShape3D_pickup")

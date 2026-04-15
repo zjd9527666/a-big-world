@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c8c85qfb2pnms"]
+
+[ext_resource type="Script" uid="uid://bcc2cs2s8sprd" path="res://code/npc_blacksmith.gd" id="1_0aagk"]
+[ext_resource type="PackedScene" uid="uid://q6vkmgialcdg" path="res://models/npc/铁匠.glb" id="1_glfua"]
+
+[node name="npc_blacksmith" type="Node3D" unique_id=247637967]
+script = ExtResource("1_0aagk")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1979210056]
+
+[node name="铁匠" parent="CharacterBody3D" unique_id=1731753748 instance=ExtResource("1_glfua")]

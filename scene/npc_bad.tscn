@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dvdpmi6pbrtty"]
+
+[ext_resource type="Script" uid="uid://cyalsi8aapyv0" path="res://code/npc_bad.gd" id="1_sklec"]
+[ext_resource type="PackedScene" uid="uid://cyfrg7kpcc4lv" path="res://scene/playerModel.tscn" id="2_j6ep2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j6ep2"]
+radius = 0.5761719
+height = 2.1173096
+
+[node name="npc_bad" type="Node3D" unique_id=120087686]
+script = ExtResource("1_sklec")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1046842733]
+
+[node name="enemy" parent="CharacterBody3D" unique_id=2040828780 instance=ExtResource("2_j6ep2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=2117448362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0673432, 0)
+shape = SubResource("CapsuleShape3D_j6ep2")
+
+[node name="HeadHealthBar3D" type="Node3D" parent="." unique_id=1746253002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="HealthViewport" type="SubViewport" parent="HeadHealthBar3D" unique_id=523310509]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(240, 40)
+render_target_update_mode = 4
+
+[node name="EnemyHPBar3D" type="ProgressBar" parent="HeadHealthBar3D/HealthViewport" unique_id=1978676097]
+offset_right = 240.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.9490196, 0.003921569, 0, 1)
+theme_override_colors/font_outline_color = Color(0.12156863, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+show_percentage = false
+
+[node name="BarSprite" type="Sprite3D" parent="HeadHealthBar3D" unique_id=1921641508]
+modulate = Color(1, 0, 0, 1)
+pixel_size = 0.003
+billboard = 1
+double_sided = false
+
+[node name="CombatLostTimer" type="Timer" parent="." unique_id=165639445]
+one_shot = true

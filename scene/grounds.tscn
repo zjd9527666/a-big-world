@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://gj7n0ww25it3"]
+
+[ext_resource type="PackedScene" uid="uid://kqwow1u4ghq5" path="res://models/map/环形城墙3d模型.glb" id="1_1jmy3"]
+[ext_resource type="PackedScene" uid="uid://c7inbkt5pgk3k" path="res://models/map/land.glb" id="2_jfwgv"]
+[ext_resource type="PackedScene" uid="uid://deyphcieyw31n" path="res://models/thing/tree.glb" id="3_jfwgv"]
+[ext_resource type="PackedScene" uid="uid://d0nykm1ldd2ta" path="res://models/map/木屋.glb" id="4_cpnly"]
+[ext_resource type="PackedScene" uid="uid://coyjsmsu3nyn7" path="res://models/map/铁匠铺.glb" id="5_7tnbe"]
+
+[node name="grounds" type="Node3D" unique_id=1579065103]
+
+[node name="环形城墙3d模型" parent="." unique_id=1100535840 instance=ExtResource("1_1jmy3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92414093, 0.5, 0)
+
+[node name="land" parent="." unique_id=1411018181 instance=ExtResource("2_jfwgv")]
+transform = Transform3D(2, 0, 0, 0, 0.1, 0, 0, 0, 2, -0.5389204, 0.35987008, 0)
+
+[node name="tree" parent="." unique_id=1781011611 instance=ExtResource("3_jfwgv")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.0496372, 0.5103886, 0.46690887)
+
+[node name="木屋" parent="." unique_id=444363655 instance=ExtResource("4_cpnly")]
+transform = Transform3D(-8.742278e-09, 0, -0.2, 0, 0.2, 0, 0.2, 0, -8.742278e-09, -1.1053697, 0.44735563, -0.2887827)
+
+[node name="铁匠铺" parent="." unique_id=1305320972 instance=ExtResource("5_7tnbe")]
+transform = Transform3D(-0.12, 0, 1.8119495e-08, 0, 0.12, 0, -1.8119495e-08, 0, -0.12, -1.0980408, 0.4625876, 0.24442694)

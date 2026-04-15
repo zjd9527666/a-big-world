@@ -1,0 +1,642 @@
+[gd_scene format=3 uid="uid://cjp5suu27n1dh"]
+
+[ext_resource type="Script" uid="uid://dkgtbsh5v32mx" path="res://code/stardew_chat_panel.gd" id="1_s2f8l"]
+[ext_resource type="Script" uid="uid://bpie4m1k6grd6" path="res://code/inventory_ui.gd" id="2_kee8w"]
+[ext_resource type="Script" uid="uid://c1j1faa6c8f5s" path="res://code/blacksmith_panel.gd" id="2_xh8xk"]
+[ext_resource type="Script" uid="uid://doould0qn60md" path="res://code/forge_panel.gd" id="3_ytdjg"]
+[ext_resource type="Texture2D" uid="uid://dtcba2c4iww6a" path="res://models/player/person.png" id="4_xh8xk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brvut"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_invslot"]
+bg_color = Color(0.09, 0.09, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.11, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ha60"]
+bg_color = Color(0.6, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4j5ol"]
+bg_color = Color(0, 0, 0.6, 1)
+
+[node name="UI" type="CanvasLayer" unique_id=330358997]
+
+[node name="talking" type="Node2D" parent="." unique_id=61438164]
+
+[node name="TalkHint" type="Label" parent="talking" unique_id=1023760749]
+offset_left = 726.0
+offset_top = 375.0
+offset_right = 867.0
+offset_bottom = 398.0
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="Panel" parent="talking" unique_id=652663438]
+offset_left = 282.0
+offset_top = 593.0
+offset_right = 789.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_brvut")
+
+[node name="DialogueLabel" type="Label" parent="talking/DialoguePanel" unique_id=124087197]
+layout_mode = 0
+offset_right = 505.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StardewChatPanel" type="Control" parent="talking" unique_id=801217426]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 218.0
+offset_top = 113.0
+offset_right = 918.0
+offset_bottom = 513.0
+script = ExtResource("1_s2f8l")
+
+[node name="Root" type="PanelContainer" parent="talking/StardewChatPanel" unique_id=1261962634]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="talking/StardewChatPanel/Root" unique_id=1224831636]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="talking/StardewChatPanel/Root/Margin" unique_id=534072482]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="talking/StardewChatPanel/Root/Margin/VBox" unique_id=1768757340]
+layout_mode = 2
+
+[node name="History" type="RichTextLabel" parent="talking/StardewChatPanel/Root/Margin/VBox" unique_id=71430790]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Waiting" type="Label" parent="talking/StardewChatPanel/Root/Margin/VBox" unique_id=1532169335]
+layout_mode = 2
+
+[node name="InputRow" type="HBoxContainer" parent="talking/StardewChatPanel/Root/Margin/VBox" unique_id=2057247382]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Input" type="LineEdit" parent="talking/StardewChatPanel/Root/Margin/VBox/InputRow" unique_id=41109730]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Send" type="Button" parent="talking/StardewChatPanel/Root/Margin/VBox/InputRow" unique_id=556623890]
+layout_mode = 2
+text = "发送"
+
+[node name="BlacksmithPanel" type="Control" parent="talking" unique_id=1254586573]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 218.0
+offset_top = 113.0
+offset_right = 918.0
+offset_bottom = 513.0
+script = ExtResource("2_xh8xk")
+title_path = NodePath("Root/Margin/VBox/Header/Title")
+gold_path = NodePath("Root/Margin/VBox/Header/Gold")
+list_path = NodePath("Root/Margin/VBox/List")
+desc_path = NodePath("Root/Margin/VBox/Desc")
+tip_path = NodePath("Root/Margin/VBox/Bottom/Tip")
+feedback_path = NodePath("Root/Margin/VBox/Bottom/Feedback")
+
+[node name="Root" type="PanelContainer" parent="talking/BlacksmithPanel" unique_id=1742636966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="talking/BlacksmithPanel/Root" unique_id=432587641]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="talking/BlacksmithPanel/Root/Margin" unique_id=1769901501]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="talking/BlacksmithPanel/Root/Margin/VBox" unique_id=21296895]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="talking/BlacksmithPanel/Root/Margin/VBox/Header" unique_id=1327085606]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="Gold" type="Label" parent="talking/BlacksmithPanel/Root/Margin/VBox/Header" unique_id=1735804035]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+
+[node name="List" type="ItemList" parent="talking/BlacksmithPanel/Root/Margin/VBox" unique_id=1400253954]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Desc" type="Label" parent="talking/BlacksmithPanel/Root/Margin/VBox" unique_id=462884249]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Bottom" type="HBoxContainer" parent="talking/BlacksmithPanel/Root/Margin/VBox" unique_id=741887496]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tip" type="Label" parent="talking/BlacksmithPanel/Root/Margin/VBox/Bottom" unique_id=2129091969]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Feedback" type="Label" parent="talking/BlacksmithPanel/Root/Margin/VBox/Bottom" unique_id=1719015832]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+
+[node name="ForgePanel" type="Control" parent="talking" unique_id=1176563358]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 66.0
+offset_top = 44.0
+offset_right = 1106.0
+offset_bottom = 644.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_ytdjg")
+
+[node name="Root" type="PanelContainer" parent="talking/ForgePanel" unique_id=791042661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_brvut")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="talking/ForgePanel/Root" unique_id=2064887142]
+layout_mode = 2
+split_offsets = PackedInt32Array(718)
+split_offset = 718
+
+[node name="Left" type="Control" parent="talking/ForgePanel/Root/HSplitContainer" unique_id=280440713]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 7.0
+
+[node name="SelectedWeaponSlot" type="PanelContainer" parent="talking/ForgePanel/Root/HSplitContainer/Left" unique_id=943286457]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 678.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="InfoRow" type="HBoxContainer" parent="talking/ForgePanel/Root/HSplitContainer/Left" unique_id=602029995]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 432.0
+offset_right = 678.0
+offset_bottom = 472.0
+theme_override_constants/separation = 10
+
+[node name="CurrentLevelLabel" type="Label" parent="talking/ForgePanel/Root/HSplitContainer/Left/InfoRow" unique_id=819623777]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "当前强化等级："
+
+[node name="CostLabel" type="Label" parent="talking/ForgePanel/Root/HSplitContainer/Left/InfoRow" unique_id=994779315]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "所需金币："
+
+[node name="RateLabel" type="Label" parent="talking/ForgePanel/Root/HSplitContainer/Left/InfoRow" unique_id=198803013]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "成功概率："
+
+[node name="GoldLabel" type="Label" parent="talking/ForgePanel/Root/HSplitContainer/Left/InfoRow" unique_id=506303924]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "当前金币：-"
+
+[node name="ForgeButton" type="Button" parent="talking/ForgePanel/Root/HSplitContainer/Left" unique_id=213318716]
+custom_minimum_size = Vector2(210, 64)
+layout_mode = 0
+offset_left = 120.0
+offset_top = 500.0
+offset_right = 330.0
+offset_bottom = 564.0
+theme_override_font_sizes/font_size = 36
+text = "锻造"
+
+[node name="LeaveButton" type="Button" parent="talking/ForgePanel/Root/HSplitContainer/Left" unique_id=1066446932]
+custom_minimum_size = Vector2(210, 64)
+layout_mode = 0
+offset_left = 390.0
+offset_top = 500.0
+offset_right = 600.0
+offset_bottom = 564.0
+theme_override_font_sizes/font_size = 36
+text = "离开"
+
+[node name="Right" type="Control" parent="talking/ForgePanel/Root/HSplitContainer" unique_id=118213672]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="WeaponList" type="ItemList" parent="talking/ForgePanel/Root/HSplitContainer/Right" unique_id=128506064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+same_column_width = true
+fixed_column_width = 96
+fixed_icon_size = Vector2i(84, 84)
+
+[node name="player_status" type="Node2D" parent="." unique_id=1451672782]
+
+[node name="StatusPanel" type="VBoxContainer" parent="player_status" unique_id=1229627231]
+offset_right = 118.0
+offset_bottom = 89.0
+
+[node name="HPContainer" type="HBoxContainer" parent="player_status/StatusPanel" unique_id=428208067]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="player_status/StatusPanel/HPContainer" unique_id=1170096893]
+layout_mode = 2
+text = "生命"
+
+[node name="HPBar" type="ProgressBar" parent="player_status/StatusPanel/HPContainer" unique_id=842782669]
+custom_minimum_size = Vector2(260, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_0ha60")
+show_percentage = false
+
+[node name="StaminaContainer" type="HBoxContainer" parent="player_status/StatusPanel" unique_id=1222408300]
+layout_mode = 2
+
+[node name="StaminaLabel" type="Label" parent="player_status/StatusPanel/StaminaContainer" unique_id=1685111834]
+layout_mode = 2
+text = "气力"
+
+[node name="StaminaBar" type="ProgressBar" parent="player_status/StatusPanel/StaminaContainer" unique_id=865559737]
+custom_minimum_size = Vector2(260, 18)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_4j5ol")
+show_percentage = false
+
+[node name="inventory_layer" type="Control" parent="." unique_id=641691908]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_kee8w")
+portrait_path = NodePath("CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/TextureRect")
+
+[node name="CenterContainer" type="CenterContainer" parent="inventory_layer" unique_id=744785365]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="inventory_layer/CenterContainer" unique_id=2067261090]
+custom_minimum_size = Vector2(1020, 560)
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="inventory_layer/CenterContainer/PanelContainer" unique_id=1874331385]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+split_offsets = PackedInt32Array(320)
+split_offset = 320
+
+[node name="LeftPanel" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer" unique_id=2126107427]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel" unique_id=622279001]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer" unique_id=1256600424]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PortraitTitle" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1194544796]
+layout_mode = 2
+text = "角色"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1261117295]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("4_xh8xk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EquipTitle" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=276802089]
+layout_mode = 2
+text = "装备栏"
+horizontal_alignment = 1
+
+[node name="EquipSlots" type="GridContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1418455457]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="WeaponSlot" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/EquipSlots" unique_id=1012664006]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Label" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/EquipSlots/WeaponSlot" unique_id=1291532778]
+layout_mode = 2
+text = "武器"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArmorSlot" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/EquipSlots" unique_id=1510107979]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Label" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/EquipSlots/ArmorSlot" unique_id=127118958]
+layout_mode = 2
+text = "护甲"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AccessorySlot" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/EquipSlots" unique_id=988332393]
+custom_minimum_size = Vector2(86, 86)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Label" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/EquipSlots/AccessorySlot" unique_id=825208873]
+layout_mode = 2
+text = "饰品"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusTitle" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1715294029]
+layout_mode = 2
+text = "状态"
+horizontal_alignment = 1
+
+[node name="StatusVBox" type="VBoxContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=2019658315]
+layout_mode = 2
+
+[node name="HPText" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/StatusVBox" unique_id=1921130118]
+layout_mode = 2
+text = "血量：0/0(+0)"
+vertical_alignment = 1
+
+[node name="AttackText" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/LeftPanel/MarginContainer/VBoxContainer/StatusVBox" unique_id=1734552566]
+layout_mode = 2
+text = "攻击：0(+0)"
+vertical_alignment = 1
+
+[node name="RightPanel" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer" unique_id=948146318]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel" unique_id=557139135]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer" unique_id=1468563011]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "背包"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer" unique_id=289885474]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/HBoxContainer" unique_id=1851534483]
+layout_mode = 2
+text = "金币："
+
+[node name="GoldValue" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/HBoxContainer" unique_id=451377567]
+layout_mode = 2
+text = "0"
+
+[node name="Label2" type="Label" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer" unique_id=1197090123]
+layout_mode = 2
+text = "物品栏"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer" unique_id=129806803]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BagGrid" type="GridContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer" unique_id=1848791560]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 8
+
+[node name="Slot01" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=204983445]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot02" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1909500300]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot03" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1006516874]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot04" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2109945730]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot05" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1510361548]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot06" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1871635259]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot07" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=747629312]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot08" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1544459324]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot09" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1482695689]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot10" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1745256738]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot11" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2092365414]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot12" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1772049137]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot13" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2025253744]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot14" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1789665937]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot15" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=618025486]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot16" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1097356429]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot17" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1909595528]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot18" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=427817099]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot19" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2144963400]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot20" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1782571308]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot21" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2012443557]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot22" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2133950463]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot23" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=726405299]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot24" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=2079948070]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot25" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=704358136]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot26" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=998933165]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot27" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1606105949]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot28" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1112052597]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot29" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=781383842]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot30" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=45132796]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot31" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=1227964420]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")
+
+[node name="Slot32" type="PanelContainer" parent="inventory_layer/CenterContainer/PanelContainer/HSplitContainer/RightPanel/VBoxContainer/ScrollContainer/BagGrid" unique_id=889173282]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_invslot")

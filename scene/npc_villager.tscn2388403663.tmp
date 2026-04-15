@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bbvnl7ed3027a"]
+
+[ext_resource type="PackedScene" uid="uid://ctsgc4ohm0c2o" path="res://models/npc/村民.glb" id="1_b0q8t"]
+[ext_resource type="Script" uid="uid://cg6m3l1xsyfev" path="res://code/npc_villager.gd" id="1_jet60"]
+
+[node name="npc_villager" type="Node3D" unique_id=1577394967]
+script = ExtResource("1_jet60")
+npc_name = "猛旦"
+deepseek_api_key = "sk-df885ddf9f794638bda3170e96d896e3"
+ai_system_prompt = "你是一个友善的村民，城外贼寇作乱城里人已经不剩多少了，你的父母已经去世，现在和旁边的铁匠相依为命，说话自然、口语化、中文回复。每次回复1~2句。"
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=212218861]
+
+[node name="村民" parent="CharacterBody3D" unique_id=306649740 instance=ExtResource("1_b0q8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124460995, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CharacterBody3D" unique_id=1121675461]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.5756925, 0.38438216)
+light_energy = 7.436
+spot_range = 2.0590842
+spot_angle = 33.473534

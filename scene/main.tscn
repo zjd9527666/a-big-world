@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://sgie8ocvtyq0"]
+
+[ext_resource type="Script" uid="uid://cisk12euqlauy" path="res://code/DialogueController.gd" id="1_brvut"]
+[ext_resource type="PackedScene" uid="uid://gj7n0ww25it3" path="res://scene/grounds.tscn" id="1_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://34grrhnf2kea" path="res://scene/player.tscn" id="2_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://bbyhvto666fmb" path="res://scene/npc_soldier.tscn" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://dvdpmi6pbrtty" path="res://scene/npc_bad.tscn" id="5_0ha60"]
+[ext_resource type="PackedScene" uid="uid://bbvnl7ed3027a" path="res://scene/npc_villager.tscn" id="5_b5f6u"]
+[ext_resource type="Script" uid="uid://d1pe57or2jhoj" path="res://code/enemy_spawn_manager.gd" id="6_4j5ol"]
+[ext_resource type="PackedScene" uid="uid://c8c85qfb2pnms" path="res://scene/npc_blacksmith.tscn" id="6_tqoya"]
+[ext_resource type="PackedScene" uid="uid://cjp5suu27n1dh" path="res://scene/ui.tscn" id="7_b5f6u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v0l8b"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_wp4xf"]
+sky_material = SubResource("ProceduralSkyMaterial_v0l8b")
+
+[sub_resource type="Environment" id="Environment_brvut"]
+background_mode = 2
+sky = SubResource("Sky_wp4xf")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Main" type="Node3D" unique_id=697307810]
+script = ExtResource("1_brvut")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1013733356]
+environment = SubResource("Environment_brvut")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1213010385]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.2
+shadow_enabled = true
+
+[node name="grounds" parent="." unique_id=1579065103 instance=ExtResource("1_v0l8b")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0.14711761, 0.06978226, -0.0295372)
+
+[node name="Player" parent="." unique_id=582196450 instance=ExtResource("2_wp4xf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.1918, 41.631317, -1.2380333)
+
+[node name="NPCS" type="Node3D" parent="." unique_id=575569132]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -74.06875, 41.7881, -3.467451)
+
+[node name="npc_soldier" parent="NPCS" unique_id=726660477 instance=ExtResource("3_wp4xf")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="npc_villager" parent="NPCS" unique_id=1577394967 instance=ExtResource("5_b5f6u")]
+transform = Transform3D(-1.5, 0, 1.3113416e-07, 0, 1.5, 0, -1.3113416e-07, 0, -1.5, 17.516224, -0.24516296, -32.915657)
+npc_name = "村民"
+
+[node name="npc_blacksmith" parent="NPCS" unique_id=247637967 instance=ExtResource("6_tqoya")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -22.14782, 0.4600258, -32.213997)
+
+[node name="UI" parent="." unique_id=330358997 instance=ExtResource("7_b5f6u")]
+
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=9716349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.439339, 42.729164, -43.741085)
+script = ExtResource("6_4j5ol")
+enemy_scene = ExtResource("5_0ha60")
+target_enemy_count = 16
+spawn_area_size = Vector2(100, 100)
+
+[node name="SpawnedEnemies" type="Node3D" parent="EnemySpawner" unique_id=2007849034]
